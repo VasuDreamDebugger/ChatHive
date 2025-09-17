@@ -65,7 +65,7 @@ export const login = async (req, res) => {
   }
 
   generateToken(user, res);
-
+  console.log("lgin succ");
   res.status(200).json({
     success: true,
     message: "Logged in Successfully",
