@@ -64,7 +64,7 @@ export const login = async (req, res) => {
     return res.status(401).json("Invalid Credentials");
   }
 
-  generateToken(user, res);
+  generateToken(user._id, res);
   console.log("lgin succ");
   res.status(200).json({
     success: true,
