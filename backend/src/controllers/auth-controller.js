@@ -63,6 +63,7 @@ export const login = async (req, res) => {
   if (!isPasswordMatched) {
     return res.status(401).json("Invalid Credentials");
   }
+  console.log("user Id -> ", user._id);
 
   generateToken(user._id, res);
   console.log("lgin succ");

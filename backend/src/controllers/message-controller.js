@@ -44,23 +44,26 @@ export const sendMessage = async (req, res) => {
     const receiverId = req.params.id;
 
     const { text, image } = req.body;
-
+    console.log("sendMessages ", myId, "  ", receiverId);
+    console.log("text", text);
     let imageUrl;
 
-    if (image) {
-      const uploadResponse = await cloudinary.uploader.upload(image);
-      imageUrl = uploadResponse.secure_url;
-    }
+    // if (image) {
+    //   const uploadResponse = await cloudinary.uploader.upload(image);
+    //   imageUrl = uploadResponse.secure_url;
+    // }
 
     const newMessage = new Message({
       senderId: myId,
-      receiverId,
+      receiverId: receiverId,
       text,
-      image: imageUrl,
+      // image: imageUrl,
     });
 
     await newMessage.save();
-
+    res
+      .status(201)
+      .json({ message: "msg sent successfully", data: newMessage });
     //todo : send mesg in real time with socket.io
   } catch (error) {
     console.error("error to send message", error.stack);

@@ -1,5 +1,11 @@
 import express from "express";
-import protectedRoute from "../middlewares/auth-middleware.js";
+import { protectedRoute } from "../middlewares/auth-middleware.js";
+import {
+  getAllContacts,
+  getChatPartners,
+  getMessagesByUserId,
+  sendMessage,
+} from "../controllers/message-controller.js";
 
 const router = express.Router();
 router.use(protectedRoute);
