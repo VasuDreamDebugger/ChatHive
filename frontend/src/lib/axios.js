@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const customAxios = axios.create({
+export const customAxios = axios.create({
   baseURL:
     import.meta.env.MODE === "development"
       ? "http://localhost:3000/api"

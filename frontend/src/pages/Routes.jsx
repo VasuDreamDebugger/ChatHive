@@ -1,16 +1,31 @@
-import React from "react";
-import { Routes, Route } from "react-router";
+import React, { useEffect } from "react";
+import { Routes, Route, Navigate } from "react-router";
 
-import LoginPage from "./LoginPage";
+import LoadingSpinner from "../components/LoaderSpinner";
+//import LoginPage from "./LoginPage";
 import SignUpPage from "./SignUpPage";
 import ChatPage from "./ChatPage";
 
-const RoutesLogic = () => (
-  <Routes>
-    <Route path="/" element={<ChatPage />} />
-    <Route path="/login" element={<LoginPage />} />
-    <Route path="/signup" element={<SignUpPage />} />
-  </Routes>
-);
+import { useAuthStore } from "../stores/AuthStore";
+const RoutesLogic = () => {
+  const { authUser, checkUser, isCheckingAuth } = useAuthStore();
+  useEffect(() => {
+    checkUser();
+  }, []);
+
+  console.log("authUser", authUser);
+  console.log("isChecking", isCheckingAuth);
+  if (isCheckingAuth) return <LoadingSpinner />;
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={authUser ? <ChatPage /> : <Navigate to="/signup" />}
+      />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignUpPage />} />
+    </Routes>
+  );
+};
 
 export default RoutesLogic;

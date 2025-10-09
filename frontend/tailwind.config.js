@@ -5,11 +5,15 @@ export default {
     extend: {
       animation: {
         "gradient-x": "gradient-x 6s ease infinite",
+        border: "border 4s linear infinite",
       },
       keyframes: {
         "gradient-x": {
           "0%, 100%": { backgroundPosition: "0% 50%" },
           "50%": { backgroundPosition: "100% 50%" },
+        },
+        border: {
+          to: { "--border-angle": "360deg" },
         },
       },
     },
