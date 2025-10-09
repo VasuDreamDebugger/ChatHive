@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useAuthStore } from "../store/AuthStore.js";
+import { useNavigate } from "react-router";
+import { useAuthStore } from "../stores/AuthStore.js";
 import AnimatedBorder from "../components/AnimatedBorder";
 import {
   MessageCircleIcon,
@@ -10,17 +11,18 @@ import {
 import { Link } from "react-router";
 
 function LoginPage() {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({ email: "", password: "" });
   const { login, isLoggingIn } = useAuthStore();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    login(formData);
+    login(formData, navigate);
   };
 
   return (
     <div className="w-full flex items-center justify-center p-4 bg-slate-900">
-      <div className="relative w-full max-w-6xl md:h-[800px] h-[650px]">
+      <div className="relative w-full max-w-6xl md:h-[660px] h-[650px]">
         <AnimatedBorder>
           <div className="w-full flex flex-col md:flex-row">
             {/* FORM CLOUMN - LEFT SIDE */}

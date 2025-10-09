@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router";
 
 import LoadingSpinner from "../components/LoaderSpinner";
-//import LoginPage from "./LoginPage";
+import LoginPage from "./LoginPage";
 import SignUpPage from "./SignUpPage";
 import ChatPage from "./ChatPage";
 

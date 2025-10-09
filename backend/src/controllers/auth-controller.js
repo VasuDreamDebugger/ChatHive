@@ -56,12 +56,12 @@ export const login = async (req, res) => {
   const user = await User.findOne({ email });
 
   if (!user) {
-    return res.status(401).json("Invalid Credentials");
+    return res.status(401).json({ message: "Invalid Credentials" });
   }
 
   const isPasswordMatched = await bcrypt.compare(password, user.password);
   if (!isPasswordMatched) {
-    return res.status(401).json("Invalid Credentials");
+    return res.status(401).json({ message: "Invalid Credentials" });
   }
   console.log("user Id -> ", user._id);
 
