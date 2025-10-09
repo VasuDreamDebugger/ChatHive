@@ -5,7 +5,7 @@ import NoChatsFound from "./NoChatsFound";
 import { useAuthStore } from "../stores/AuthStore";
 
 function ChatsList() {
-  const { getMyChatPartners, chats, isUsersLoading, setSelectedUser } =
+  const { getMyChatPartners, myChats, isUsersLoading, setSelectedUser } =
     useChatStore();
   const { onlineUsers } = useAuthStore();
 
@@ -14,11 +14,11 @@ function ChatsList() {
   }, [getMyChatPartners]);
 
   if (isUsersLoading) return <UsersLoadingSkeleton />;
-  if (chats?.length === 0) return <NoChatsFound />;
+  if (myChats?.length === 0) return <NoChatsFound />;
 
   return (
     <>
-      {chats?.map((chat) => (
+      {myChats?.map((chat) => (
         <div
           key={chat._id}
           className="bg-cyan-500/10 p-4 rounded-lg cursor-pointer hover:bg-cyan-500/20 transition-colors"

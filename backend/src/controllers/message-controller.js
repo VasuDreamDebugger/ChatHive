@@ -1,5 +1,6 @@
 import Message from "../Models/Message.js";
 import User from "../Models/User.js";
+import { getRecieverSocketId, io } from "../utils/socket.js";
 
 export const getAllContacts = async (req, res) => {
   try {
@@ -61,10 +62,15 @@ export const sendMessage = async (req, res) => {
     });
 
     await newMessage.save();
+    //todo : send mesg in real time with socket.io
+    const recieverSocketId = getRecieverSocketId(receiverId);
+    if (recieverSocketId) {
+      io.to(recieverSocketId).emit("newMessage", newMessage);
+    }
+
     res
       .status(201)
       .json({ message: "msg sent successfully", data: newMessage });
-    //todo : send mesg in real time with socket.io
   } catch (error) {
     console.error("error to send message", error.stack);
     res.status(500).json("server error");

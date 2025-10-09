@@ -7,10 +7,9 @@ import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth-routes.js";
 import messageRoutes from "./routes/message-routes.js";
 import connectDatabase from "./database/db.js";
+import { io, server, app } from "./utils/socket.js";
 
 dotenv.config();
-
-const app = express();
 
 //Middlewares
 app.use(express.json({ limit: "10mb" }));
@@ -39,7 +38,7 @@ if (process.env.NODE_ENV == "production") {
 
 const PORT = process.env.PORT || 4000;
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`server running at port :${PORT}`);
   connectDatabase();
 });
