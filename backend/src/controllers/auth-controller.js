@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import User from "../Models/User.js";
+import cloudinary from "../utils/cloudinary.js";
 
 import generateToken from "../utils/tokenGeneration.js";
 import { sendWelcomeEmail } from "../emails/emailHandler.js";

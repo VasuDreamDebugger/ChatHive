@@ -54,8 +54,19 @@ export const useAuthStore = create((set) => ({
   logout: async () => {
     try {
       const response = await customAxios.get("/auth/logout");
+      set({ authUser: null });
       toast.success("Logged Out");
     } catch (error) {
+      toast.error("Error Please try again");
+    }
+  },
+  updateProfile: async (data) => {
+    try {
+      const response = await customAxios.put("/auth/update-profile", data);
+      set({ authUser: response.data });
+      toast.success("Profile Updated");
+    } catch (error) {
+      console.log(error.stack);
       toast.error("Error Please try again");
     }
   },
