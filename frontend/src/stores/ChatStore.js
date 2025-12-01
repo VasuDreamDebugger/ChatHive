@@ -2,7 +2,6 @@ import { create } from "zustand";
 import { customAxios } from "../lib/axios.js";
 import toast from "react-hot-toast";
 import { useAuthStore } from "./AuthStore.js";
-import { sendMessage } from "../../../backend/src/controllers/message-controller.js";
 
 export const useChatStore = create((set, get) => ({
   allContacts: [],
@@ -69,12 +68,23 @@ export const useChatStore = create((set, get) => ({
 
   sendMessage: async (messageData) => {
     const { authUser } = useAuthStore.getState();
+    const { selectedUser } = get();
 
-    const { selectedUser, myMessages } = get();
+    console.log("sendMessage called", {
+      messageData,
+      selectedUser,
+      authUser,
+    });
+
+    if (!selectedUser?._id) {
+      console.warn("sendMessage aborted: no selectedUser");
+      return;
+    }
     const receiverId = selectedUser._id;
 
     const tempId = `temp-${Date.now()}`;
     const optimisticMessage = {
+      _id: tempId,
       senderId: authUser._id,
       receiverId,
       text: messageData.text,
@@ -82,7 +92,11 @@ export const useChatStore = create((set, get) => ({
       createdAt: new Date().toISOString(),
     };
 
-    set({ myMessages: [...myMessages, optimisticMessage] });
+    console.log("Adding optimistic message:", optimisticMessage);
+    // Use functional set to avoid stale-state overwrites
+    set((state) => ({
+      myMessages: [...(state.myMessages || []), optimisticMessage],
+    }));
 
     try {
       const response = await customAxios.post(
@@ -90,16 +104,23 @@ export const useChatStore = create((set, get) => ({
         messageData
       );
 
-      set({
-        myMessages: myMessages.map((msg) =>
-          msg._id === tempId ? res.data : msg
-        ),
-      });
-    } catch (error) {
-      set({ messages: myMessages.filter((msg) => msg._id !== tempId) });
+      console.log("Message sent successfully:", response.data);
 
-      toast.error("something went wrong");
-      console.log(error);
+      // Replace optimistic message with real message (backend returns { message, data })
+      set((state) => ({
+        myMessages: state.myMessages.map((msg) =>
+          msg._id === tempId ? response.data.data : msg
+        ),
+      }));
+    } catch (error) {
+      console.error("Failed to send message:", error);
+
+      // Remove optimistic message on error
+      set((state) => ({
+        myMessages: state.myMessages.filter((msg) => msg._id !== tempId),
+      }));
+
+      toast.error("Failed to send message");
     }
   },
 
@@ -107,12 +128,22 @@ export const useChatStore = create((set, get) => ({
     const { socket } = useAuthStore.getState();
     if (!socket) return;
     socket.on("newMessage", (newMessage) => {
-      const { selectedUser, myMessages, isSoundEnabled } = get();
+      const { selectedUser, isSoundEnabled } = get();
       const { authUser } = useAuthStore.getState();
-      if (newMessage.senderId === selectedUser?._id) {
-        set({ myMessages: [...myMessages, newMessage] });
+
+      // Only add message if it's from the selected user and not from current user
+      if (
+        newMessage.senderId === selectedUser?._id &&
+        newMessage.senderId !== authUser._id
+      ) {
+        // functional set to avoid overwriting concurrent updates
+        set((state) => ({
+          myMessages: [...(state.myMessages || []), newMessage],
+        }));
       }
-      if (isSoundEnabled) {
+
+      // Play notification sound for messages from other users
+      if (isSoundEnabled && newMessage.senderId !== authUser._id) {
         const notificationSound = new Audio("/sounds/notification.mp3");
 
         notificationSound.currentTime = 0; // reset to start
@@ -125,6 +156,8 @@ export const useChatStore = create((set, get) => ({
 
   unsubscribeFromMessages: () => {
     const socket = useAuthStore.getState().socket;
-    socket.off("newMessage");
+    if (socket) {
+      socket.off("newMessage");
+    }
   },
 }));

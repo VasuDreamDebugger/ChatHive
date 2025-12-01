@@ -27,7 +27,7 @@ function ChatsList() {
           <div className="flex items-center gap-3">
             <div
               className={`avatar ${
-                onlineUsers.includes(chat._id) ? "online" : "offline"
+                onlineUsers?.includes(chat._id) ? "online" : "offline"
               }`}
             >
               <div className="size-12 rounded-full">

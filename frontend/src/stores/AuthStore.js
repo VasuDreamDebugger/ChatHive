@@ -19,6 +19,13 @@ export const useAuthStore = create((set, get) => ({
     try {
       const response = await customAxios.get("/auth/check");
       set({ authUser: response.data });
+      
+      // Connect socket if user is already logged in
+      if (response.data) {
+        setTimeout(() => {
+          get().connectSocket();
+        }, 100);
+      }
     } catch (error) {
       console.log(error.stack);
       set({ authUser: null });
@@ -50,7 +57,11 @@ export const useAuthStore = create((set, get) => ({
       toast.success("Login success");
       set({ authUser: response.data.data });
 
-      get().connectSocket();
+      // Connect socket after a small delay to ensure auth state is set
+      setTimeout(() => {
+        get().connectSocket();
+      }, 100);
+      
       navigate("/");
     } catch (error) {
       console.log(error.stack);
@@ -84,6 +95,7 @@ export const useAuthStore = create((set, get) => ({
     const { authUser } = get();
     if (!authUser || get().socket?.connected) return;
 
+    console.log("Connecting to socket...", BASE_URL);
     const socket = io(BASE_URL, {
       withCredentials: true,
     });
@@ -91,7 +103,16 @@ export const useAuthStore = create((set, get) => ({
     socket.connect();
     set({ socket });
 
+    socket.on("connect", () => {
+      console.log("Socket connected successfully");
+    });
+
+    socket.on("connect_error", (error) => {
+      console.error("Socket connection error:", error);
+    });
+
     socket.on("onlineUsers", (userIds) => {
+      console.log("Received online users:", userIds);
       set({ onlineUsers: userIds });
     });
   },

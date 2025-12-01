@@ -12,6 +12,8 @@ function ContactList() {
     getAllContacts();
   }, []);
 
+  console.log("ContactList - onlineUsers:", onlineUsers);
+
   if (isUsersLoading) return <UsersLoadingSkeleton />;
 
   return (
