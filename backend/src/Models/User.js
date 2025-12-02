@@ -6,6 +6,15 @@ const userSchema = mongoose.Schema(
       type: String,
       required: true,
     },
+    username: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+      minlength: 3,
+      maxlength: 30,
+    },
     email: {
       type: String,
       required: true,
@@ -29,6 +38,10 @@ const userSchema = mongoose.Schema(
   },
   { timestamps: true }
 );
+
+// Index for search performance
+userSchema.index({ username: 1 });
+userSchema.index({ email: 1 });
 
 const User = mongoose.model("User", userSchema);
 

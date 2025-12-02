@@ -1,11 +1,15 @@
 import Message from "../Models/Message.js";
 import User from "../Models/User.js";
 import { getRecieverSocketId, io } from "../utils/socket.js";
+import { canUsersChat, getAcceptedContactIds } from "../helpers/relationship-helper.js";
 
 export const getAllContacts = async (req, res) => {
   try {
     const loggedInUserId = req.userInfo._id;
+    console.log("deleting messages");
+     
 
+    console.log("getting all contacts");
     const allContacts = await User.find({
       _id: { $ne: loggedInUserId },
     }).select("-password");
@@ -23,6 +27,14 @@ export const getMessagesByUserId = async (req, res) => {
     const myId = req.userInfo._id;
     const { id: userToChatId } = req.params;
 
+    // Check if users have an accepted relationship
+    const canChat = await canUsersChat(myId, userToChatId);
+    if (!canChat) {
+      return res.status(403).json({ 
+        message: "Cannot view messages. You must be contacts to chat." 
+      });
+    }
+
     const messagesBetweenUs = await Message.find({
       $or: [
         { senderId: myId, receiverId: userToChatId },
@@ -35,7 +47,7 @@ export const getMessagesByUserId = async (req, res) => {
     });
   } catch (error) {
     console.error("Error while getting messages", error.stack);
-    res.status(500).json("server error");
+    res.status(500).json({ message: "Internal server error" });
   }
 };
 
@@ -47,6 +59,15 @@ export const sendMessage = async (req, res) => {
     const { text, image } = req.body;
     console.log("sendMessages ", myId, "  ", receiverId);
     console.log("text", text);
+
+    // Check if users have an accepted relationship
+    const canChat = await canUsersChat(myId, receiverId);
+    if (!canChat) {
+      return res.status(403).json({ 
+        message: "Cannot send message. You must be contacts to chat." 
+      });
+    }
+
     let imageUrl;
 
     // if (image) {
@@ -73,7 +94,7 @@ export const sendMessage = async (req, res) => {
       .json({ message: "msg sent successfully", data: newMessage });
   } catch (error) {
     console.error("error to send message", error.stack);
-    res.status(500).json("server error");
+    res.status(500).json({ message: "Internal server error" });
   }
 };
 
@@ -81,8 +102,15 @@ export const getChatPartners = async (req, res) => {
   try {
     const loggedInUserId = req.userInfo._id;
 
+    // Get accepted contact IDs
+    const contactIds = await getAcceptedContactIds(loggedInUserId);
+
+    // Get messages with those contacts
     const getMyChats = await Message.find({
-      $or: [{ senderId: loggedInUserId }, { receiverid: loggedInUserId }],
+      $or: [
+        { senderId: loggedInUserId, receiverId: { $in: contactIds } },
+        { senderId: { $in: contactIds }, receiverId: loggedInUserId }
+      ],
     });
 
     const chatPartnersId = [
@@ -101,7 +129,8 @@ export const getChatPartners = async (req, res) => {
 
     res.status(200).json(chatPartners);
   } catch (error) {
-    cosole.log("error to get partners");
-    res.status(500).json("server error");
+    console.error("error to get partners", error);
+    res.status(500).json({ message: "Internal server error" });
   }
 };
+

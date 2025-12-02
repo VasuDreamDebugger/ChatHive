@@ -15,6 +15,7 @@ import { Link } from "react-router";
 
 const initialState = {
   fullName: "",
+  username: "",
   email: "",
   password: "",
 };
@@ -64,6 +65,25 @@ function SignUpPage() {
                       name="fullName"
                       className="input"
                       placeholder="Enter Name"
+                    />
+                  </div>
+                </div>
+
+                {/* USERNAME INPUT */}
+                <div>
+                  <label className="auth-input-label">Username</label>
+                  <div className="relative">
+                    <UserIcon className="auth-input-icon" />
+
+                    <input
+                      type="text"
+                      value={formData.username}
+                      onChange={(e) =>
+                        setFormData({ ...formData, username: e.target.value })
+                      }
+                      name="username"
+                      className="input"
+                      placeholder="Choose a username"
                     />
                   </div>
                 </div>

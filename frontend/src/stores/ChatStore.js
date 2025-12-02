@@ -120,7 +120,12 @@ export const useChatStore = create((set, get) => ({
         myMessages: state.myMessages.filter((msg) => msg._id !== tempId),
       }));
 
-      toast.error("Failed to send message");
+      // Handle permission errors
+      if (error.response?.status === 403) {
+        toast.error(error.response.data.message || "You must be contacts to send messages");
+      } else {
+        toast.error("Failed to send message");
+      }
     }
   },
 

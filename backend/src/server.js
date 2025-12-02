@@ -6,6 +6,8 @@ import cookieParser from "cookie-parser";
 
 import authRoutes from "./routes/auth-routes.js";
 import messageRoutes from "./routes/message-routes.js";
+import userRoutes from "./routes/user-routes.js";
+import contactRoutes from "./routes/contact-routes.js";
 import connectDatabase from "./database/db.js";
 import { io, server, app } from "./utils/socket.js";
 
@@ -24,6 +26,8 @@ app.use(
 
 app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/contacts", contactRoutes);
 
 //make ready for deployment
 const __dirname = path.resolve();

@@ -6,45 +6,51 @@ import generateToken from "../utils/tokenGeneration.js";
 import { sendWelcomeEmail } from "../emails/emailHandler.js";
 
 export const signUp = async (req, res) => {
-  const { fullName, email, password } = req.body;
+  const { fullName, email, password, username } = req.body;
 
-  if (!fullName && !email && !password) {
-    res.status(401).json({
-      message: "All fields required",
-    });
-  }
-
-  const user = await User.findOne({ $or: [{ email }, { fullName }] });
-  if (user) {
-    res.status(401).json({
-      message: "User Already exists..",
-    });
-  }
-
-  const salt = await bcrypt.genSalt(10);
-  const hasedPassword = await bcrypt.hash(password, salt);
-
-  const newUser = new User({
-    fullName,
-    email,
-    password: hasedPassword,
-  });
-  await newUser.save();
-
-  if (newUser) {
-    generateToken(newUser, res);
-
-    res.status(201).json({
-      success: true,
-      message: "User created..",
-      data: newUser,
+  if (!fullName || !email || !password || !username) {
+    return res.status(400).json({
+      message: "All fields required (fullName, email, password, username)",
     });
   }
 
   try {
-    await sendWelcomeEmail(email, fullName, process.env.CLIENT_URL);
+    const user = await User.findOne({ $or: [{ email }, { username }] });
+    if (user) {
+      return res.status(400).json({
+        message: "User with this email or username already exists",
+      });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    const hasedPassword = await bcrypt.hash(password, salt);
+
+    const newUser = new User({
+      fullName,
+      username,
+      email,
+      password: hasedPassword,
+    });
+    await newUser.save();
+
+    if (newUser) {
+      generateToken(newUser._id, res);
+
+      res.status(201).json({
+        success: true,
+        message: "User created successfully",
+        data: newUser,
+      });
+    }
+
+    try {
+      await sendWelcomeEmail(email, fullName, process.env.CLIENT_URL);
+    } catch (error) {
+      console.error(error.stack);
+    }
   } catch (error) {
-    console.error(error.stack);
+    console.error("Error in signUp:", error);
+    res.status(500).json({ message: "Internal server error" });
   }
 };
 
