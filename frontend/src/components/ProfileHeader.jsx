@@ -24,16 +24,14 @@ function ProfileHeader() {
       setSelectedImg(base64Image);
       await updateProfile({ profilePic: base64Image });
     };
-  };
-
-  return (
-    <div className="p-6 border-b border-slate-700/50">
+  };  return (
+    <div className="p-6 border-b border-rose-100 bg-white/40 backdrop-blur-sm">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           {/* AVATAR */}
           <div className="avatar online">
             <button
-              className="size-14 rounded-full overflow-hidden relative group"
+              className="size-14 rounded-full overflow-hidden relative group border-2 border-rose-200 shadow-sm"
               onClick={() => fileInputRef.current.click()}
             >
               <img
@@ -41,8 +39,8 @@ function ProfileHeader() {
                 alt="User image"
                 className="size-full object-cover"
               />
-              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                <span className="text-white text-xs">Change</span>
+              <div className="absolute inset-0 bg-rose-500/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                <span className="text-white text-xs font-semibold">Change</span>
               </div>
             </button>
 
@@ -57,11 +55,10 @@ function ProfileHeader() {
 
           {/* USERNAME & ONLINE TEXT */}
           <div>
-            <h3 className="text-slate-200 font-medium text-base max-w-[180px] truncate">
+            <h3 className="text-rose-900 font-bold text-base max-w-[150px] truncate">
               {authUser.fullName}
             </h3>
-
-            <p className="text-slate-400 text-xs">Online</p>
+            <p className="text-rose-500/70 text-xs font-medium">Online</p>
           </div>
         </div>
 
@@ -69,15 +66,16 @@ function ProfileHeader() {
         <div className="flex gap-4 items-center">
           {/* LOGOUT BTN */}
           <button
-            className="text-slate-400 hover:text-slate-200 transition-colors"
+            className="text-rose-400 hover:text-rose-600 transition-colors p-1.5 hover:bg-rose-50 rounded-lg"
             onClick={logout}
+            title="Log Out"
           >
             <LogOutIcon className="size-5" />
           </button>
 
           {/* SOUND TOGGLE BTN */}
           <button
-            className="text-slate-400 hover:text-slate-200 transition-colors"
+            className="text-rose-400 hover:text-rose-600 transition-colors p-1.5 hover:bg-rose-50 rounded-lg"
             onClick={() => {
               // play click sound before toggling
               mouseClickSound.currentTime = 0; // reset to start
@@ -86,6 +84,7 @@ function ProfileHeader() {
                 .catch((error) => console.log("Audio play failed:", error));
               toggleSound();
             }}
+            title={isSoundEnabled ? "Disable Sound" : "Enable Sound"}
           >
             {isSoundEnabled ? (
               <Volume2Icon className="size-5" />

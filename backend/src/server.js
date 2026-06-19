@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import path from "path";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import fs from "fs";
 
 import authRoutes from "./routes/auth-routes.js";
 import messageRoutes from "./routes/message-routes.js";
@@ -21,7 +22,7 @@ app.use(
   cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173",
     credentials: true,
-  })
+  }),
 );
 
 app.use("/api/auth", authRoutes);
@@ -33,11 +34,17 @@ app.use("/api/contacts", contactRoutes);
 const __dirname = path.resolve();
 
 if (process.env.NODE_ENV == "production") {
-  app.use(express.static(path.join(__dirname, "../frontend/dist")));
-
-  app.get("/", (_, res) => {
-    res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
-  });
+  const frontendDist = path.join(__dirname, "../frontend/dist");
+  if (fs.existsSync(frontendDist)) {
+    app.use(express.static(frontendDist));
+    app.get("*", (_, res) => {
+      res.sendFile(path.join(frontendDist, "index.html"));
+    });
+  } else {
+    app.get("/", (_, res) => {
+      res.json({ message: "ChatHive Backend is running (Separate API Mode)." });
+    });
+  }
 }
 
 const PORT = process.env.PORT || 4000;

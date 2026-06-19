@@ -10,15 +10,14 @@ function ActiveTabSwitch() {
   useEffect(() => {
     fetchPendingRequests();
   }, [fetchPendingRequests]);
-
   return (
-    <div className="tabs tabs-boxed bg-transparent p-2 m-2">
+    <div className="flex gap-1.5 bg-rose-50/50 p-1.5 rounded-xl border border-rose-100/40 mx-4 my-2">
       <button
         onClick={() => setActiveTab("chats")}
-        className={`tab ${
+        className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${
           activeTab === "chats"
-            ? "bg-cyan-500/20 text-cyan-400"
-            : "text-slate-400"
+            ? "bg-gradient-to-r from-rose-400 to-rose-500 text-white shadow-md shadow-rose-200/30"
+            : "text-rose-700/70 hover:text-rose-800 hover:bg-rose-100/30"
         }`}
       >
         Chats
@@ -26,10 +25,10 @@ function ActiveTabSwitch() {
 
       <button
         onClick={() => setActiveTab("contacts")}
-        className={`tab ${
+        className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${
           activeTab === "contacts"
-            ? "bg-cyan-500/20 text-cyan-400"
-            : "text-slate-400"
+            ? "bg-gradient-to-r from-rose-400 to-rose-500 text-white shadow-md shadow-rose-200/30"
+            : "text-rose-700/70 hover:text-rose-800 hover:bg-rose-100/30"
         }`}
       >
         Contacts
@@ -37,15 +36,15 @@ function ActiveTabSwitch() {
 
       <button
         onClick={() => setActiveTab("requests")}
-        className={`tab relative ${
+        className={`flex-1 py-2 text-sm font-semibold rounded-lg relative transition-all ${
           activeTab === "requests"
-            ? "bg-cyan-500/20 text-cyan-400"
-            : "text-slate-400"
+            ? "bg-gradient-to-r from-rose-400 to-rose-500 text-white shadow-md shadow-rose-200/30"
+            : "text-rose-700/70 hover:text-rose-800 hover:bg-rose-100/30"
         }`}
       >
         Requests
         {pendingRequests.length > 0 && (
-          <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 bg-rose-600 border border-white text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center animate-pulse">
             {pendingRequests.length}
           </span>
         )}

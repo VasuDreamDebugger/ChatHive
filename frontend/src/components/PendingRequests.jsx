@@ -39,13 +39,13 @@ function PendingRequests() {
 
   if (pendingRequests.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-full text-center py-12">
-        <div className="bg-slate-700/30 p-6 rounded-full mb-4">
-          <Inbox className="w-12 h-12 text-gray-400" />
+      <div className="flex flex-col items-center justify-center h-full text-center py-12 select-none">
+        <div className="bg-rose-100 p-6 rounded-full mb-4">
+          <Inbox className="w-12 h-12 text-rose-500" />
         </div>
-        <h3 className="text-lg font-semibold text-white mb-2">No Pending Requests</h3>
-        <p className="text-gray-400 text-sm max-w-xs">
-          You don't have any contact requests at the moment
+        <h3 className="text-xl font-bold text-rose-900 mb-2">No Pending Requests</h3>
+        <p className="text-rose-700/60 text-sm max-w-xs font-medium">
+          You don't have any contact requests at the moment.
         </p>
       </div>
     );
@@ -54,8 +54,8 @@ function PendingRequests() {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2 mb-2 px-1">
-        <UserCheck className="w-5 h-5 text-blue-400" />
-        <h3 className="text-base font-semibold text-white">
+        <UserCheck className="w-5 h-5 text-rose-500" />
+        <h3 className="text-base font-extrabold text-rose-900">
           Contact Requests ({pendingRequests.length})
         </h3>
       </div>
@@ -63,24 +63,24 @@ function PendingRequests() {
       {pendingRequests.map((request) => (
         <div
           key={request._id}
-          className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg hover:bg-slate-700 transition"
+          className="flex items-center gap-3 p-3 bg-white/60 border border-rose-100/50 rounded-xl hover:bg-rose-100/30 transition shadow-sm"
         >
           {/* Avatar */}
           <img
             src={request.sender.profilePic || "/avatar.png"}
             alt={request.sender.fullName}
-            className="w-11 h-11 rounded-full object-cover flex-shrink-0"
+            className="w-11 h-11 rounded-full object-cover flex-shrink-0 border border-rose-200"
           />
 
           {/* User Info */}
           <div className="flex-1 min-w-0">
-            <p className="font-medium text-white truncate text-sm">
+            <p className="font-bold text-rose-950 truncate text-sm">
               {request.sender.fullName}
             </p>
-            <p className="text-xs text-gray-400 truncate">
+            <p className="text-xs text-rose-500/80 truncate font-semibold">
               @{request.sender.username}
             </p>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <p className="text-[10px] text-rose-450 mt-0.5">
               {new Date(request.createdAt).toLocaleDateString()}
             </p>
           </div>
@@ -89,7 +89,7 @@ function PendingRequests() {
           <div className="flex flex-col gap-1.5 flex-shrink-0">
             <button
               onClick={() => handleAccept(request._id)}
-              className="flex items-center gap-1 px-3 py-1.5 bg-green-600 hover:bg-green-700 rounded text-white text-xs font-medium transition"
+              className="flex items-center justify-center gap-1 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-white text-xs font-bold transition shadow-sm active:scale-[0.98]"
               title="Accept"
             >
               <Check className="w-3.5 h-3.5" />
@@ -97,7 +97,7 @@ function PendingRequests() {
             </button>
             <button
               onClick={() => handleReject(request._id)}
-              className="flex items-center gap-1 px-3 py-1.5 bg-red-600 hover:bg-red-700 rounded text-white text-xs font-medium transition"
+              className="flex items-center justify-center gap-1 px-3 py-1.5 bg-rose-100 hover:bg-rose-200 rounded-lg text-rose-750 text-xs font-bold border border-rose-200/50 transition active:scale-[0.98]"
               title="Reject"
             >
               <X className="w-3.5 h-3.5" />

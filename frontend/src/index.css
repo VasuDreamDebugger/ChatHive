@@ -8,28 +8,125 @@
   syntax: "<angle>";
 }
 
+/* Light Romantic Global Theme Styles */
+body {
+  background-color: #FAF6F3;
+  color: #3D1E26;
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FCFAF9;
+}
+::-webkit-scrollbar-thumb {
+  background: #F2D2D7;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E8B9C0;
+}
+
 .input {
-  @apply w-full bg-slate-800/50 border border-slate-700 rounded-lg py-2 pl-10 pr-4 text-slate-200 placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-transparent;
+  @apply w-full bg-white/70 border border-rose-200 rounded-xl py-2.5 pl-10 pr-4 text-rose-950 placeholder-rose-400/60 focus:ring-2 focus:ring-rose-400 focus:border-transparent transition-all outline-none;
 }
 
 .auth-input-icon {
-  @apply absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 size-5;
+  @apply absolute left-3 top-1/2 -translate-y-1/2 text-rose-400/80 size-5;
 }
 
 .auth-input-label {
-  @apply block text-sm font-medium text-slate-300 mb-2;
+  @apply block text-sm font-semibold text-rose-800 mb-1.5;
 }
 
 .auth-badge {
-  @apply inline-flex items-center px-3 py-1 text-xs font-medium rounded-full bg-cyan-500/20 text-cyan-300;
+  @apply inline-flex items-center px-3 py-1 text-xs font-semibold rounded-full bg-rose-100 text-rose-700 border border-rose-200/55;
 }
 
 .auth-btn {
-  @apply w-full bg-cyan-500 text-white rounded-lg py-2.5 font-medium
-  hover:bg-cyan-600 focus:ring-2 focus:ring-cyan-500;
+  @apply w-full bg-gradient-to-r from-rose-400 to-rose-500 text-white rounded-xl py-3 font-semibold shadow-md shadow-rose-200/40 hover:from-rose-500 hover:to-rose-600 focus:ring-2 focus:ring-rose-400 transition-all transform active:scale-[0.98];
 }
 
 .auth-link {
-  @apply px-4 py-2 inline-block bg-cyan-500/10 rounded-lg text-cyan-400
-  hover:text-cyan-500 text-sm transition-colors;
+  @apply px-4 py-2 inline-block bg-rose-50/60 border border-rose-100 rounded-xl text-rose-600 hover:bg-rose-100/50 hover:text-rose-700 text-sm transition-all font-medium;
+}
+
+/* Interactive Animations */
+@keyframes smokeDissolve {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  30% {
+    opacity: 0.8;
+    transform: scale(1.05) translateY(-2px);
+    filter: blur(2px) grayscale(50%);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3) translateY(-15px);
+    filter: blur(12px) grayscale(100%);
+  }
+}
+
+.smoke-dissolve {
+  animation: smokeDissolve 0.8s forwards ease-out;
+  pointer-events: none;
+}
+
+@keyframes loveFloatUp {
+  0% {
+    transform: translateY(100vh) translateX(0) scale(0.6) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-20vh) translateX(var(--float-x, 20px)) scale(1.2) rotate(var(--float-rotate, 15deg));
+    opacity: 0;
+  }
+}
+
+.animate-love-float {
+  position: fixed;
+  z-index: 100;
+  bottom: 0;
+  pointer-events: none;
+  animation: loveFloatUp 4s linear forwards;
+}
+
+@keyframes arrowFly {
+  0% {
+    transform: translate(-10%, 110%) rotate(-15deg) scale(0.6);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(110%, -10%) rotate(-15deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-arrow-fly {
+  position: fixed;
+  z-index: 101;
+  bottom: 10%;
+  left: 0;
+  pointer-events: none;
+  animation: arrowFly 3s linear forwards;
 }
